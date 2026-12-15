@@ -3,166 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ask linear algebra questions and get step-by-step numerical solutions.">
-  <title>Linear Algebra Bot</title>
+  <meta name="description" content="Meet Qamrosh, your friendly linear algebra study buddy.">
+  <title>Qamrosh — Your Algebra Study Buddy</title>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f4f6fb;
-      --panel: #fff;
-      --text: #1c2333;
-      --muted: #6b7385;
-      --line: #e3e7f0;
-      --accent: #4f46e5;
-      --bot: #eef0fb;
-      --code: #f1f3f9;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      color-scheme: light;
+      --bg: #fff9f5;
+      --paper: #fffdfb;
+      --sidebar: #4a263d;
+      --rose: #f2c9c4;
+      --rose-light: #fae9e5;
+      --rose-pale: #fff1ed;
+      --plum: #4a263d;
+      --plum-soft: #704b61;
+      --ink: #392936;
+      --muted: #9a8390;
+      --line: #efdedb;
+      --gold: #c59b63;
+      --code: #f8efeb;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1220;
-        --panel: #171b2e;
-        --text: #e8ebf6;
-        --muted: #a7aec4;
-        --line: #262b45;
-        --accent: #a5a5ff;
-        --bot: #1f2440;
-        --code: #10142a;
+        color-scheme: dark;
+        --bg: #211821;
+        --paper: #2b2029;
+        --sidebar: #21171f;
+        --rose: #6f4558;
+        --rose-light: #3b2935;
+        --rose-pale: #34242f;
+        --plum: #f0c2cf;
+        --plum-soft: #d7aeba;
+        --ink: #f8eaf0;
+        --muted: #c3a9b5;
+        --line: #493541;
+        --gold: #d0ad78;
+        --code: #362832;
       }
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--rose) 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+      color: var(--ink);
+    }
     button, input { font: inherit; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .layout { display: flex; min-height: 100vh; }
     aside {
-      width: 280px;
-      flex: 0 0 280px;
-      padding: 18px 12px;
-      background: var(--panel);
-      border-right: 1px solid var(--line);
+      display: flex;
+      width: 292px;
+      flex: 0 0 292px;
+      flex-direction: column;
+      padding: 28px 20px 20px;
+      background: var(--sidebar);
+      color: #fff8f4;
+      box-shadow: 12px 0 35px rgba(74,38,61,.12);
+      z-index: 1;
     }
-    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; }
+    .brand { display: flex; align-items: center; gap: 13px; padding: 0 2px 28px; }
     .logo {
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
       place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #7c3aed);
-      color: #fff;
-      font-weight: 700;
+      border: 1px solid rgba(255,248,244,.58);
+      border-radius: 50%;
+      background: var(--rose);
+      color: var(--plum);
+      font-family: Georgia, serif;
+      font-size: 25px;
+      box-shadow: 0 0 0 5px rgba(255,248,244,.08);
     }
     h1, h2, p { margin-top: 0; }
-    .brand h1 { margin: 0; font-size: 17px; }
-    .brand small, .muted { color: var(--muted); }
+    .brand h1 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: .2px; }
+    .brand small { display: block; margin-top: 5px; color: #e2cbd5; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .sidebar-heading { margin: 0 0 9px 3px; color: #d8b8c7; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
     .search {
       width: 100%;
-      margin-bottom: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
+      margin-bottom: 13px;
+      padding: 11px 13px;
+      border: 1px solid rgba(255,248,244,.22);
+      border-radius: 4px;
+      background: rgba(255,248,244,.09);
+      color: #fff8f4;
+      outline: none;
     }
-    .topics { display: grid; gap: 2px; max-height: calc(100vh - 130px); overflow: auto; }
+    .search::placeholder { color: #d4b8c5; }
+    .search:focus { border-color: var(--rose); background: rgba(255,248,244,.14); }
+    .topics { display: grid; flex: 1; align-content: start; gap: 3px; min-height: 0; overflow: auto; }
     .topic {
-      padding: 9px 10px;
+      padding: 10px 12px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 3px;
       background: transparent;
-      color: var(--text);
+      color: #f8e9ef;
       cursor: pointer;
       text-align: left;
+      transition: background .18s ease, padding .18s ease;
     }
-    .topic:hover, .topic:focus-visible { background: var(--bot); }
+    .topic:hover, .topic:focus-visible { padding-left: 16px; background: rgba(255,248,244,.11); color: #fff; }
+    .sidebar-note { margin-top: 20px; padding: 15px 14px; border: 1px solid rgba(255,248,244,.22); color: #ead4dc; font-family: Georgia, serif; font-size: 14px; font-style: italic; line-height: 1.5; }
     main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 24px;
+      min-height: 78px;
+      padding: 16px clamp(20px, 5vw, 72px);
       border-bottom: 1px solid var(--line);
-      background: var(--panel);
+      background: var(--paper);
     }
-    .topbar h2 { margin: 0; font-size: 16px; }
-    #status { color: var(--muted); font-size: 13px; text-align: right; }
+    .topbar h2 { margin: 0; color: var(--plum); font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+    #status { color: var(--muted); font-size: 11px; letter-spacing: .06em; text-align: right; }
     #chat {
       display: flex;
+      width: 100%;
+      max-width: 1000px;
       flex: 1;
       flex-direction: column;
-      gap: 14px;
+      gap: 22px;
       overflow-y: auto;
-      padding: 24px;
+      align-self: center;
+      padding: 36px clamp(20px, 5vw, 72px);
     }
     .message {
       width: fit-content;
-      max-width: min(780px, 100%);
-      padding: 14px 18px;
-      border-radius: 16px;
-      line-height: 1.6;
+      max-width: min(760px, 100%);
+      padding: 17px 20px;
+      border: 1px solid var(--line);
+      border-radius: 3px 18px 18px 18px;
+      background: var(--paper);
+      line-height: 1.7;
       overflow-wrap: anywhere;
+      box-shadow: 0 7px 20px rgba(74,38,61,.045);
     }
-    .message.user { align-self: flex-end; background: var(--accent); color: #fff; }
-    .message.bot { align-self: flex-start; background: var(--bot); }
-    .message.bot.answer { width: min(780px, 100%); }
-    .message h3 { margin: 0 0 8px; color: var(--accent); font-size: 17px; }
+    .message.user { align-self: flex-end; border-color: var(--plum); border-radius: 18px 3px 18px 18px; background: var(--plum); color: #fff8f4; }
+    .message.bot { align-self: flex-start; }
+    .message.bot.answer { width: min(760px, 100%); }
+    .message h3 { margin: 0 0 9px; color: var(--plum); font-family: Georgia, serif; font-size: 23px; font-weight: 500; }
+    .welcome-kicker { margin-bottom: 8px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+    .message.bot.answer:first-child { padding: clamp(22px, 4vw, 38px); border-color: var(--rose); background: var(--rose-pale); }
+    .message.bot.answer:first-child h3 { font-size: clamp(27px, 4vw, 36px); }
+    .message.bot.answer:first-child p { max-width: 590px; }
     .answer-line { margin: 3px 0; }
     .answer-line.bullet { padding-left: 18px; }
+    .answer-line.bullet::first-letter { color: var(--gold); }
     .answer-line.math, .solution {
-      padding: 8px 10px;
-      border-radius: 7px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--rose);
+      border-radius: 3px;
       background: var(--code);
       font-family: Consolas, "Courier New", monospace;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-    .solution { overflow-x: auto; }
-    .related-label { margin: 12px 0 6px; color: var(--muted); font-size: 12px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .solution { overflow-x: auto; padding: 16px; }
+    .related-label { margin: 14px 0 6px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
     .chip {
-      padding: 7px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--panel);
-      color: var(--text);
+      padding: 8px 13px;
+      border: 1px solid var(--rose);
+      border-radius: 3px 14px 14px 14px;
+      background: var(--paper);
+      color: var(--plum);
       cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
     }
-    .chip:hover, .chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .chip:hover, .chip:focus-visible { transform: translateY(-2px); background: var(--rose-light); }
     .composer {
       display: flex;
-      gap: 10px;
-      padding: 16px 24px 20px;
+      gap: 12px;
+      padding: 16px clamp(20px, 5vw, 72px) 24px;
       border-top: 1px solid var(--line);
-      background: var(--panel);
+      background: var(--paper);
     }
     .composer input {
       min-width: 0;
       flex: 1;
-      padding: 13px 15px;
+      padding: 15px 17px;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 3px;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      outline: none;
     }
+    .composer input::placeholder { color: var(--muted); }
+    .composer input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-light); }
     .composer button {
-      padding: 0 22px;
+      padding: 0 23px;
       border: 0;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
+      border-radius: 3px;
+      background: var(--plum);
+      color: #fff8f4;
       cursor: pointer;
-      font-weight: 600;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      transition: background .18s ease, transform .18s ease;
     }
+    .composer button:hover { transform: translateY(-1px); background: var(--plum-soft); }
     .composer button:disabled { cursor: wait; opacity: .65; }
     .error { color: #b42318; }
     @media (max-width: 720px) {
       aside { display: none; }
-      .topbar, #chat, .composer { padding-right: 14px; padding-left: 14px; }
-      #status { max-width: 55%; }
+      .topbar { min-height: 65px; padding: 13px 16px; }
+      .topbar h2 { font-size: 17px; }
+      #chat { gap: 16px; padding: 22px 16px; }
+      .composer { padding: 12px 16px 16px; }
+      .composer button { padding: 0 17px; }
+      #status { max-width: 48%; font-size: 10px; }
     }
   </style>
 </head>
@@ -170,23 +228,24 @@
   <div class="layout">
     <aside aria-label="Linear algebra topics">
       <div class="brand">
-        <div class="logo" aria-hidden="true">Aλ</div>
-        <div><h1>Linear Algebra Bot</h1><small>Theory made simple</small></div>
+        <div class="logo" aria-hidden="true">M</div>
+        <div><h1>Qamrosh</h1><small>Your algebra study buddy</small></div>
       </div>
-      <label class="muted" for="search">Browse topics</label>
-      <input id="search" class="search" type="search" placeholder="Search topics">
+      <label class="sidebar-heading" for="search">A little study menu</label>
+      <input id="search" class="search" type="search" placeholder="Find a topic...">
       <nav id="topics" class="topics" aria-label="Topics"></nav>
+      <div class="sidebar-note">"One little step at a time, lovely."</div>
     </aside>
     <main>
       <header class="topbar">
-        <h2>Theory + numericals</h2>
+        <h2>Our little study corner</h2>
         <div id="status" role="status" aria-live="polite">Starting Python runtime…</div>
       </header>
       <section id="chat" aria-label="Conversation" aria-live="polite"></section>
       <form id="form" class="composer">
         <label for="question" class="muted" hidden>Ask a question</label>
-        <input id="question" autocomplete="off" placeholder="Ask a question or enter a matrix, e.g. inverse of [[2,1],[1,1]]">
-        <button id="send" type="submit">Send</button>
+        <input id="question" autocomplete="off" placeholder="Ask me anything, or try a matrix...">
+        <button id="send" type="submit">Ask Qamrosh</button>
       </form>
     </main>
   </div>
@@ -300,11 +359,16 @@
       const message = document.createElement("article");
       message.className = "message bot answer";
       const title = document.createElement("h3");
-      title.textContent = "Welcome!";
+      title.textContent = "Hi, I'm Qamrosh!";
       message.appendChild(title);
 
+      const kicker = document.createElement("div");
+      kicker.className = "welcome-kicker";
+      kicker.textContent = "YOUR FRIENDLY ALGEBRA GUIDE";
+      message.insertBefore(kicker, title);
+
       const intro = document.createElement("p");
-      intro.textContent = "Ask about linear algebra theory or get a step-by-step numerical solution. Try one of these:";
+      intro.textContent = "Think of me as your study buddy for all things linear algebra. I can make tricky ideas feel simple and walk you through problems one sweet little step at a time. Where shall we start?";
       message.appendChild(intro);
 
       const chips = document.createElement("div");

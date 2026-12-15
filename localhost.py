@@ -27,80 +27,89 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linear Algebra Bot</title>
+<meta name="description" content="Meet Qamrosh, your friendly linear algebra study buddy.">
+<title>Qamrosh — Your Algebra Study Buddy</title>
 <style>
-  :root{
-    --bg:#f4f6fb; --panel:#ffffff; --text:#1c2333; --muted:#6b7385; --line:#e3e7f0;
-    --accent:#4f46e5; --accent2:#7c3aed; --bot:#eef0fb; --user:#4f46e5; --code:#f1f3f9;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0f1220; --panel:#171b2e; --text:#e8ebf6; --muted:#9097ad; --line:#262b45;
-           --accent:#8b8cff; --accent2:#a78bfa; --bot:#1f2440; --user:#5b5bd6; --code:#10142a; }
+  :root{color-scheme:light;--bg:#fff9f5;--paper:#fffdfb;--sidebar:#4a263d;--rose:#f2c9c4;--rose-light:#fae9e5;
+        --rose-pale:#fff1ed;--plum:#4a263d;--plum-soft:#704b61;--ink:#392936;--muted:#9a8390;--line:#efdedb;
+        --gold:#c59b63;--code:#f8efeb;font-family:"Trebuchet MS","Segoe UI",sans-serif}
+  @media(prefers-color-scheme:dark){
+    :root{color-scheme:dark;--bg:#211821;--paper:#2b2029;--sidebar:#21171f;--rose:#6f4558;--rose-light:#3b2935;
+          --rose-pale:#34242f;--plum:#f0c2cf;--plum-soft:#d7aeba;--ink:#f8eaf0;--muted:#c3a9b5;
+          --line:#493541;--gold:#d0ad78;--code:#362832}
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex}
-  /* Sidebar */
-  aside{width:290px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
-  .brand{padding:20px 18px 14px;display:flex;align-items:center;gap:12px}
-  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));
-        color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
-  .brand h1{font-size:17px;margin:0}
-  .brand small{color:var(--muted)}
-  .search{margin:0 16px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none}
-  .search:focus{border-color:var(--accent)}
-  .topics{overflow-y:auto;padding:0 10px 16px;flex:1}
-  .topic{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:9px 10px;border-radius:8px;
-         cursor:pointer;font-size:14px}
-  .topic:hover{background:var(--bot)}
-  /* Main */
-  main{flex:1;display:flex;flex-direction:column;min-width:0}
-  header{padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between;align-items:center}
-  header h2{margin:0;font-size:16px}
-  header span{color:var(--muted);font-size:13px}
-  #chat{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-  .msg{max-width:780px;padding:14px 18px;border-radius:16px;line-height:1.6;font-size:15px;animation:pop .25s ease}
+  body{display:flex;background-color:var(--bg);background-image:radial-gradient(var(--rose) .65px,transparent .65px);background-size:18px 18px;color:var(--ink)}
+  button,input{font:inherit}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  aside{display:flex;width:292px;flex:0 0 292px;flex-direction:column;padding:28px 20px 20px;background:var(--sidebar);color:#fff8f4;box-shadow:12px 0 35px rgba(74,38,61,.12);z-index:1}
+  .brand{display:flex;align-items:center;gap:13px;padding:0 2px 28px}
+  .logo{display:grid;width:50px;height:50px;flex:0 0 50px;place-items:center;border:1px solid rgba(255,248,244,.58);border-radius:50%;
+        background:var(--rose);color:var(--plum);font-family:Georgia,serif;font-size:25px;box-shadow:0 0 0 5px rgba(255,248,244,.08)}
+  .brand h1{margin:0;color:#fff8f4;font-family:Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.2px}
+  .brand small{display:block;margin-top:5px;color:#e2cbd5;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .sidebar-heading{margin:0 0 9px 3px;color:#d8b8c7;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .search{width:100%;margin-bottom:13px;padding:11px 13px;border:1px solid rgba(255,248,244,.22);border-radius:4px;
+          background:rgba(255,248,244,.09);color:#fff8f4;outline:none}
+  .search::placeholder{color:#d4b8c5}
+  .search:focus{border-color:var(--rose);background:rgba(255,248,244,.14)}
+  .topics{display:grid;flex:1;align-content:start;gap:3px;min-height:0;overflow:auto}
+  .topic{padding:10px 12px;border:0;border-radius:3px;background:transparent;color:#f8e9ef;cursor:pointer;text-align:left;transition:background .18s ease,padding .18s ease}
+  .topic:hover,.topic:focus-visible{padding-left:16px;background:rgba(255,248,244,.11);color:#fff}
+  .sidebar-note{margin-top:20px;padding:15px 14px;border:1px solid rgba(255,248,244,.22);color:#ead4dc;font-family:Georgia,serif;font-size:14px;font-style:italic;line-height:1.5}
+  main{display:flex;min-width:0;flex:1;flex-direction:column}
+  header{display:flex;min-height:78px;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,5vw,72px);border-bottom:1px solid var(--line);background:var(--paper)}
+  header h2{margin:0;color:var(--plum);font-family:Georgia,serif;font-size:20px;font-weight:500}
+  header span{color:var(--muted);font-size:11px;letter-spacing:.06em;text-align:right}
+  #chat{display:flex;width:100%;max-width:1000px;flex:1;flex-direction:column;gap:22px;overflow-y:auto;align-self:center;padding:36px clamp(20px,5vw,72px);scroll-behavior:smooth}
+  .msg{width:fit-content;max-width:min(760px,100%);padding:17px 20px;border:1px solid var(--line);border-radius:3px 18px 18px 18px;
+       background:var(--paper);line-height:1.7;font-size:15px;overflow-wrap:anywhere;box-shadow:0 7px 20px rgba(74,38,61,.045);animation:pop .25s ease}
   @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .user{align-self:flex-end;background:var(--user);color:#fff;border-bottom-right-radius:4px}
-  .bot{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px;width:100%}
-  .bot h3{margin:0 0 10px;font-size:17px;color:var(--accent)}
+  .user{align-self:flex-end;border-color:var(--plum);border-radius:18px 3px 18px 18px;background:var(--plum);color:#fff8f4}
+  .bot{align-self:flex-start}
+  .bot h3{margin:0 0 9px;color:var(--plum);font-family:Georgia,serif;font-size:23px;font-weight:500}
+  .welcome-kicker{margin-bottom:8px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}
+  .bot.welcome{width:min(760px,100%);padding:clamp(22px,4vw,38px);border-color:var(--rose);background:var(--rose-pale)}
+  .bot.welcome h3{font-size:clamp(27px,4vw,36px)}
+  .bot.welcome .l{max-width:590px}
   .bot .l{margin:2px 0}
   .bot .b{padding-left:18px;position:relative}
-  .bot .b::before{content:"•";position:absolute;left:4px;color:var(--accent)}
-  .bot .m{font-family:Consolas,"Courier New",monospace;background:var(--code);padding:3px 10px;border-radius:6px;margin:3px 0;font-size:14px;overflow-x:auto}
-  .bot .k{font-weight:600;margin-top:10px}
-  .bot .gap{height:8px}
-  .sol{margin:0;padding:12px 14px;background:var(--code);border-radius:10px;overflow-x:auto;white-space:pre;
-       font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.5}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px}
-  .chip:hover{border-color:var(--accent);color:var(--accent)}
-  .label{font-size:12px;color:var(--muted);margin-top:12px}
-  .typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+  .bot .b::before{content:"•";position:absolute;left:4px;color:var(--gold)}
+  .bot .m,.sol{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:3px;background:var(--code);
+              font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  .bot .m{margin:4px 0;font-size:14px;overflow-x:auto}
+  .sol{margin:0;padding:16px;font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .chip{padding:8px 13px;border:1px solid var(--rose);border-radius:3px 14px 14px 14px;background:var(--paper);color:var(--plum);cursor:pointer;transition:transform .18s ease,background .18s ease}
+  .chip:hover,.chip:focus-visible{transform:translateY(-2px);background:var(--rose-light)}
+  .label{margin:14px 0 6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+  .typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--gold);animation:b 1s infinite}
   .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
   @keyframes b{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-  /* Input */
-  form{padding:16px 24px 20px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:10px}
-  form input{flex:1;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;outline:none}
-  form input:focus{border-color:var(--accent)}
-  form button{padding:0 22px;border:0;border-radius:12px;color:#fff;font-weight:600;font-size:15px;cursor:pointer;
-              background:linear-gradient(135deg,var(--accent),var(--accent2))}
-  form button:hover{opacity:.92}
-  @media (max-width:760px){ aside{display:none} #chat{padding:14px} }
+  form{display:flex;gap:12px;padding:16px clamp(20px,5vw,72px) 24px;border-top:1px solid var(--line);background:var(--paper)}
+  form input{min-width:0;flex:1;padding:15px 17px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);font-size:15px;outline:none}
+  form input::placeholder{color:var(--muted)}
+  form input:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-light)}
+  form button{padding:0 23px;border:0;border-radius:3px;background:var(--plum);color:#fff8f4;cursor:pointer;font-family:Georgia,serif;font-size:16px;transition:background .18s ease,transform .18s ease}
+  form button:hover{transform:translateY(-1px);background:var(--plum-soft)}
+  @media(max-width:720px){aside{display:none}header{min-height:65px;padding:13px 16px}header h2{font-size:17px}#chat{gap:16px;padding:22px 16px}form{padding:12px 16px 16px}form button{padding:0 17px}}
 </style>
 </head>
 <body>
 <aside>
-  <div class="brand"><div class="logo">Aλ</div><div><h1>Linear Algebra Bot</h1><small>Theory made simple</small></div></div>
-  <input id="search" class="search" placeholder="Search topics...">
+  <div class="brand"><div class="logo" aria-hidden="true">Q</div><div><h1>Qamrosh</h1><small>Your algebra study buddy</small></div></div>
+  <label class="sidebar-heading" for="search">A little study menu</label>
+  <input id="search" class="search" placeholder="Find a topic...">
   <div id="topics" class="topics"></div>
+  <div class="sidebar-note">"One little step at a time, lovely."</div>
 </aside>
 <main>
-  <header><h2>Theory + numericals</h2><span id="count"></span></header>
+  <header><h2>Our little study corner</h2><span id="count"></span></header>
   <div id="chat"></div>
   <form id="form">
-    <input id="q" autocomplete="off" placeholder="Ask a question or type a numerical, e.g. inverse of [[2,1],[1,1]]" autofocus>
-    <button type="submit">Send</button>
+    <input id="q" autocomplete="off" placeholder="Ask me anything, or try a matrix..." autofocus>
+    <button type="submit">Ask Qamrosh</button>
   </form>
 </main>
 
@@ -181,8 +190,8 @@ document.getElementById('search').oninput = e=>renderTopics(e.target.value);
   const r = await fetch('/api/topics'); TOPICS = await r.json();
   renderTopics();
   document.getElementById('count').textContent = TOPICS.length + ' topics';
-  const d = document.createElement('div'); d.className='msg bot';
-  d.innerHTML = '<h3>Hello! 👋</h3><div class="l">I can explain linear algebra theory <b>and solve numericals step by step</b>. Type a question below, pick a topic from the left, or try one of these:</div>'+
+  const d = document.createElement('div'); d.className='msg bot welcome';
+  d.innerHTML = '<div class="welcome-kicker">YOUR FRIENDLY ALGEBRA GUIDE</div><h3>Hi, I\'m Qamrosh!</h3><div class="l">Think of me as your study buddy for all things linear algebra. I can make tricky ideas feel simple and walk you through problems one sweet little step at a time. Where shall we start?</div>'+
     '<div class="chips">'+['What is an eigenvalue?','Rank nullity theorem','Explain SVD','determinant of [[1,2],[3,4]]','solve 2x + y = 5, x + 3y = 10','eigenvalues of [[4,1],[2,3]]','inverse of [[2,1],[1,1]]','rank of [[1,2,3],[2,4,6]]','gram schmidt (1,1,0) (1,0,1) (0,1,1)']
     .map(s=>'<button class="chip">'+s+'</button>').join('')+'</div>';
   chat.appendChild(d);
