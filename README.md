@@ -1,0 +1,2 @@
+# Linear-Bot
+self notes 
